@@ -9,7 +9,7 @@ export default function LoginScreen({ navigation }) {
 
   const handleLogin = async () => {
     try {
-      const res = await axios.post('http://<YOUR_IP>:5000/api/auth/login', { email, password });
+      const res = await axios.post('http://192.168.56.1:5000/api/auth/login', { email, password });
       setMessage('Login successful');
       navigation.navigate('Landing', { user: res.data.user });
     } catch (err) {

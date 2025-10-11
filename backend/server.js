@@ -3,7 +3,8 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 const path = require('path');
-require('dotenv').config({ path: path.resolve(__dirname, '.env') }); // ✅ Explicit path fix
+require('dotenv').config();
+
 
 const app = express();
 app.use(cors());

@@ -3,14 +3,18 @@ import { View, TextInput, Button, Text, StyleSheet } from 'react-native';
 import axios from 'axios';
 
 export default function RegisterScreen({ navigation }) {
-  const [name, setName] = useState('');
+  const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
 
   const handleRegister = async () => {
     try {
-      await axios.post('http://<YOUR_IP>:5000/api/auth/register', { name, email, password });
+      await axios.post('http://192.168.56.1:5000/api/auth/register', {
+        username,
+        email,
+        password
+      });
       setMessage('Registration successful');
       navigation.navigate('Login');
     } catch (err) {
@@ -21,7 +25,7 @@ export default function RegisterScreen({ navigation }) {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Register</Text>
-      <TextInput placeholder="Name" style={styles.input} onChangeText={setName} />
+      <TextInput placeholder="Username" style={styles.input} onChangeText={setUsername} />
       <TextInput placeholder="Email" style={styles.input} onChangeText={setEmail} />
       <TextInput placeholder="Password" style={styles.input} secureTextEntry onChangeText={setPassword} />
       <Button title="Register" onPress={handleRegister} />

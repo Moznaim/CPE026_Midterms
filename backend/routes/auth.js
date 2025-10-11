@@ -6,13 +6,13 @@ const jwt = require('jsonwebtoken');
 
 // Register
 router.post('/register', async (req, res) => {
-  const { name, email, password } = req.body;
+  const { username, email, password } = req.body; // <-- changed "name" to "username"
   try {
     let user = await User.findOne({ email });
     if (user) return res.status(400).json({ message: 'Email already registered' });
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    user = new User({ name, email, password: hashedPassword });
+    user = new User({ username, email, password: hashedPassword }); // <-- changed here too
     await user.save();
 
     res.json({ message: 'User registered successfully' });

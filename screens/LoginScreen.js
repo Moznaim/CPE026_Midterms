@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, TextInput, Button, Text, StyleSheet } from 'react-native';
+import { View, TextInput, Text, Pressable, StyleSheet } from 'react-native';
 import axios from 'axios';
 
 export default function LoginScreen({ navigation }) {
@@ -9,7 +9,7 @@ export default function LoginScreen({ navigation }) {
 
   const handleLogin = async () => {
     try {
-      const res = await axios.post('http://192.168.56.1:5000/api/auth/login', { email, password });
+      const res = await axios.post('https://8ca34a2e33e4.ngrok-free.app/api/auth/login', { email, password });
       setMessage('Login successful');
       navigation.navigate('Landing', { user: res.data.user });
     } catch (err) {
@@ -20,18 +20,80 @@ export default function LoginScreen({ navigation }) {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Login</Text>
-      <TextInput placeholder="Email" style={styles.input} onChangeText={setEmail} />
-      <TextInput placeholder="Password" style={styles.input} secureTextEntry onChangeText={setPassword} />
-      <Button title="Login" onPress={handleLogin} />
-      <Button title="Go to Register" onPress={() => navigation.navigate('Register')} />
+
+      <TextInput
+        placeholder="Email"
+        placeholderTextColor="#4E4E4E"
+        style={styles.input}
+        onChangeText={setEmail}
+      />
+      <TextInput
+        placeholder="Password"
+        placeholderTextColor="#4E4E4E"
+        style={styles.input}
+        secureTextEntry
+        onChangeText={setPassword}
+      />
+
+      <Pressable style={styles.button} onPress={handleLogin}>
+        <Text style={styles.buttonText}>Login</Text>
+      </Pressable>
+
+      <Pressable style={styles.altButton} onPress={() => navigation.navigate('Register')}>
+        <Text style={styles.altText}>Go to Register</Text>
+      </Pressable>
+
       {message ? <Text style={styles.message}>{message}</Text> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 20, marginTop: 50 },
-  input: { borderWidth: 1, padding: 10, marginVertical: 10 },
-  title: { fontSize: 24, textAlign: 'center', marginBottom: 20 },
-  message: { textAlign: 'center', marginTop: 10, color: 'red' }
+  container: {
+    flex: 1,
+    backgroundColor: '#F5F5F0',
+    justifyContent: 'center',
+    padding: 30,
+  },
+  title: {
+    fontSize: 32,
+    textAlign: 'center',
+    fontWeight: 'bold',
+    marginBottom: 40,
+    color: '#5D866C',
+  },
+  input: {
+    backgroundColor: '#C2A68C',
+    borderRadius: 10,
+    padding: 12,
+    marginVertical: 8,
+    color: '#2E2E2E',
+  },
+  button: {
+    backgroundColor: '#5D866C',
+    padding: 14,
+    borderRadius: 10,
+    alignItems: 'center',
+    marginTop: 20,
+  },
+  buttonText: {
+    color: '#F5F5F0',
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
+  altButton: {
+    marginTop: 15,
+    alignItems: 'center',
+  },
+  altText: {
+    color: '#5D866C',
+    fontSize: 14,
+    textDecorationLine: 'underline',
+  },
+  message: {
+    textAlign: 'center',
+    marginTop: 20,
+    color: '#E6D8C3',
+    fontWeight: '600',
+  },
 });
